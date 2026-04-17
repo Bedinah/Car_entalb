@@ -6,7 +6,7 @@ const Category = sequelize.define(
   {
     id: {
       type: DataTypes.UUID,
-      defaultValue: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
     name: {
@@ -16,11 +16,7 @@ const Category = sequelize.define(
     description: {
       type: DataTypes.TEXT,
     },
-    isDeleted: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: false,
-    },
   },
-  { timestamps: true },
+  { timestamps: true, paranoid: true },
 );
 export default Category;

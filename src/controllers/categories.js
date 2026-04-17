@@ -1,4 +1,3 @@
-import sequelize from "../config/database.js";
 import {
   CreateCategoryService,
   GetAllCategoriesService,
@@ -8,7 +7,7 @@ import {
 } from "../services/CategoryServices.js";
 
 // Create a new category
-export const CreateCategory = async (req, res, next) => {
+export const CreateCategories = async (req, res, next) => {
   try {
     const newCategory = await CreateCategoryService(req.body);
     res.status(201).json({
@@ -35,7 +34,7 @@ export const GetAllCategories = async (req, res, next) => {
 };
 
 // get category by id
-export const GetOneCategory = async (req, res, next) => {
+export const GetOneCategories = async (req, res, next) => {
   try {
     const { id } = req.params;
     const category = await GetCategoryByIdService(id);
@@ -49,7 +48,7 @@ export const GetOneCategory = async (req, res, next) => {
 };
 
 // update category
-export const UpdateCategory = async (req, res, next) => {
+export const UpdateCategories = async (req, res, next) => {
   try {
     const { id } = req.params;
     const updatedData = await UpdateCategoryService(id, req.body);
@@ -63,7 +62,7 @@ export const UpdateCategory = async (req, res, next) => {
 };
 
 // delete category
-export const DeleteCategory = async (req, res, next) => {
+export const DeleteCategories = async (req, res, next) => {
   try {
     const { id } = req.params;
     const category = await DeleteCategoryService(id);

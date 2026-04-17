@@ -9,15 +9,15 @@ const Customer = sequelize.define(
       defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
-    firstName: {
+    first_name: {
       type: DataTypes.STRING(50),
       allowNull: false,
     },
-    lastName: {
+    last_name: {
       type: DataTypes.STRING(50),
       allowNull: false,
     },
-    NID: {
+    nid: {
       type: DataTypes.STRING(50),
       allowNull: false,
     },
@@ -30,11 +30,7 @@ const Customer = sequelize.define(
       allowNull: false,
       unique: true,
     },
-    isDeleted: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: false,
-    },
   },
-  { timestamps: true },
+  { timestamps: true, paranoid: true },
 );
 export default Customer;

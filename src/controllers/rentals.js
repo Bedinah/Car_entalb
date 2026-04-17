@@ -1,6 +1,6 @@
 import * as rentalService from "../services/RentalService.js";
 
-export const CreateRental = async (req, res, next) => {
+export const CreateRentals = async (req, res, next) => {
   try {
     const rental = await rentalService.CreateRental(req.body);
     res
@@ -13,10 +13,10 @@ export const CreateRental = async (req, res, next) => {
 
 export const GetAllRentals = async (req, res, next) => {
   try {
-    const { vehicleId, customerId } = req.query;
+    const { vehicle_id, customer_id } = req.query;
     const rentals = await rentalService.GetAllRentals({
-      vehicleId,
-      customerId,
+      vehicle_id,
+      customer_id,
     });
     res
       .status(200)
@@ -26,7 +26,7 @@ export const GetAllRentals = async (req, res, next) => {
   }
 };
 
-export const GetRentalById = async (req, res, next) => {
+export const GetRentalByIds = async (req, res, next) => {
   try {
     const { id } = req.params;
     const rental = await rentalService.GetRentalById(id);
@@ -36,7 +36,7 @@ export const GetRentalById = async (req, res, next) => {
   }
 };
 
-export const UpdateRental = async (req, res, next) => {
+export const UpdateRentals = async (req, res, next) => {
   try {
     const { id } = req.params;
     const updated = await rentalService.UpdateRental(id, req.body);
@@ -48,7 +48,7 @@ export const UpdateRental = async (req, res, next) => {
   }
 };
 
-export const DeleteRental = async (req, res, next) => {
+export const DeleteRentals = async (req, res, next) => {
   try {
     const { id } = req.params;
     const result = await rentalService.DeleteRental(id);

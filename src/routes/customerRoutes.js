@@ -1,31 +1,31 @@
 import { Router } from "express";
 import {
-  CreateCustomer,
+  CreateCustomers,
   GetAllCustomers,
-  GetOneCustomer,
-  UpdateCustomer,
-  DeleteCustomer,
+  GetOneCustomers,
+  UpdateCustomers,
+  DeleteCustomers,
 } from "../controllers/customers.js";
 import { validate } from "../middlewares/midleware.js";
 import CustomerSchema from "../validations/Customers.js";
 
 const CustomerRoutes = Router();
 
-CustomerRoutes.post("/", validate(CustomerSchema.create), CreateCustomer);
+CustomerRoutes.post("/", validate(CustomerSchema.create), CreateCustomers);
 CustomerRoutes.get("/all", GetAllCustomers);
 CustomerRoutes.get(
   "/one/:id",
   validate(CustomerSchema.id, "params"),
-  GetOneCustomer,
+  GetOneCustomers,
 );
 CustomerRoutes.patch(
   "/:id",
   validate(CustomerSchema.id, "params"),
-  UpdateCustomer,
+  UpdateCustomers,
 );
-CustomerRoutes.patch(
+CustomerRoutes.delete(
   "/:id",
   validate(CustomerSchema.id, "params"),
-  DeleteCustomer,
+  DeleteCustomers,
 );
 export default CustomerRoutes;

@@ -1,31 +1,31 @@
 import { Router } from "express";
 import {
-  CreateCategory,
+  CreateCategories,
   GetAllCategories,
-  GetOneCategory,
-  DeleteCategory,
-  UpdateCategory,
+  GetOneCategories,
+  DeleteCategories,
+  UpdateCategories,
 } from "../controllers/categories.js";
 import { validate } from "../middlewares/midleware.js";
 import CategorySchema from "../validations/Categories.js";
 
 const CategoriesRoutes = Router();
 
-CategoriesRoutes.post("/", validate(CategorySchema.create), CreateCategory);
+CategoriesRoutes.post("/", validate(CategorySchema.create), CreateCategories);
 CategoriesRoutes.get("/all", GetAllCategories);
 CategoriesRoutes.get(
   "/one/:id",
   validate(CategorySchema.id, "params"),
-  GetOneCategory,
+  GetOneCategories,
 );
 CategoriesRoutes.patch(
   "/:id",
   validate(CategorySchema.id, "params"),
-  UpdateCategory,
+  UpdateCategories,
 );
-CategoriesRoutes.patch(
+CategoriesRoutes.delete(
   "/:id",
   validate(CategorySchema.id, "params"),
-  DeleteCategory,
+  DeleteCategories,
 );
 export default CategoriesRoutes;

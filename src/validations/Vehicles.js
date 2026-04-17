@@ -11,7 +11,7 @@ const VehicleSchema = Joi.object({
     "string.empty": "Model is required",
     "string.min": "Model must be at least 1 character",
   }),
-  categoryId: Joi.string().uuid().required(),
+  category_id: Joi.string().uuid().required(),
 
   number_plate: Joi.string()
     .trim()

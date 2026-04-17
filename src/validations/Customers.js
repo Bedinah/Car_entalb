@@ -2,7 +2,7 @@ import Joi from "joi";
 
 const customerValidation = {
   create: Joi.object({
-    firstName: Joi.string()
+    first_name: Joi.string()
       .required()
       .min(2)
       .max(50)
@@ -17,7 +17,7 @@ const customerValidation = {
         "any.required": "First name is required",
       }),
 
-    lastName: Joi.string()
+    last_name: Joi.string()
       .required()
       .min(2)
       .max(50)
@@ -32,7 +32,7 @@ const customerValidation = {
         "any.required": "Last name is required",
       }),
 
-    NID: Joi.string().required().min(5).max(50).trim().messages({
+    nid: Joi.string().required().min(5).max(50).trim().messages({
       "string.empty": "NID is required",
       "string.min": "NID must be at least 5 characters long",
       "string.max": "NID cannot exceed 100 characters",
@@ -94,7 +94,7 @@ const customerValidation = {
 
   // For update (PATCH)
   update: Joi.object({
-    firstName: Joi.string()
+    first_name: Joi.string()
       .min(2)
       .max(50)
       .trim()
@@ -106,7 +106,7 @@ const customerValidation = {
           "First name can only contain letters, spaces, hyphens, and apostrophes",
       }),
 
-    lastName: Joi.string()
+    last_name: Joi.string()
       .min(2)
       .max(50)
       .trim()
