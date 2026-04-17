@@ -10,7 +10,7 @@ const Vehicle = sequelize.define(
       defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
-    categoryId: {
+    category_id: {
       type: DataTypes.UUID,
       allowNull: false,
       references: {
@@ -40,25 +40,21 @@ const Vehicle = sequelize.define(
     },
     status: {
       type: DataTypes.ENUM(
-        "Available",
-        "Rented",
-        "Maintenance",
-        "Booked",
-        "Unavailable",
+        "available",
+        "rented",
+        "maintenance",
+        "booked",
+        "unavailable",
       ),
       allowNull: false,
-      defaultValue: "Available",
-    },
-    isDeleted: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: false,
+      defaultValue: "available",
     },
   },
-  { timestamps: true },
+  { timestamps: true, paraoid: true },
 );
 
 // Define associations
-Vehicle.belongsTo(Category, { foreignKey: "categoryId" });
-Category.hasMany(Vehicle, { foreignKey: "categoryId" });
+Vehicle.belongsTo(Category, { foreignKey: "category_id" });
+Category.hasMany(Vehicle, { foreignKey: "category_id" });
 
 export default Vehicle;

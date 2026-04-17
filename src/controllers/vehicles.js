@@ -1,6 +1,6 @@
 import * as vehicleService from "../services/VehicalService.js";
 
-export const CreateVehicleController = async (req, res) => {
+export const CreateVehicles = async (req, res) => {
   try {
     const vehicle = await vehicleService.CreateVehicle(req.body);
     res.status(201).json({
@@ -16,10 +16,10 @@ export const CreateVehicleController = async (req, res) => {
   }
 };
 
-export const GetAllVehicleController = async (req, res, next) => {
+export const GetAllVehicles = async (req, res, next) => {
   try {
-    const { status, brand, model, dailyRate } = req.query;
-    const filters = { status, brand, model, dailyRate };
+    const { status, brand, model, daily_rate } = req.query;
+    const filters = { status, brand, model, daily_rate };
     const vehicles = await vehicleService.GetAllVehicles(filters);
     res.status(200).json({
       success: true,
@@ -31,7 +31,7 @@ export const GetAllVehicleController = async (req, res, next) => {
   }
 };
 
-export const GetVehicleByIdController = async (req, res) => {
+export const GetVehicles = async (req, res) => {
   try {
     const { id } = req.params;
     const vehicle = await vehicleService.GetVehicleById(id);
@@ -47,7 +47,7 @@ export const GetVehicleByIdController = async (req, res) => {
   }
 };
 
-export const UpdateVehicleController = async (req, res) => {
+export const UpdateVehicles = async (req, res) => {
   try {
     const { id } = req.params;
     const updated = await vehicleService.UpdateVehicle(id, req.body);
@@ -64,7 +64,7 @@ export const UpdateVehicleController = async (req, res) => {
   }
 };
 
-export const DeleteVehicleController = async (req, res, next) => {
+export const DeleteVehicles = async (req, res, next) => {
   try {
     const { id } = req.params;
     const result = await vehicleService.DeleteVehicle(id);

@@ -1,18 +1,18 @@
 import { Router } from "express";
 import {
-  CreateVehicleController,
-  GetAllVehicleController,
-  GetVehicleByIdController,
-  UpdateVehicleController,
-  DeleteVehicleController,
+  CreateVehicles,
+  GetAllVehicles,
+  GetVehicles,
+  UpdateVehicles,
+  DeleteVehicles,
 } from "../controllers/vehicles.js";
 
 const VehicleRoutes = Router();
 
-VehicleRoutes.post("/", CreateVehicleController);
-VehicleRoutes.get("/all", GetAllVehicleController);
-VehicleRoutes.get("/:id", GetVehicleByIdController);
-VehicleRoutes.patch("/:id", UpdateVehicleController);
-VehicleRoutes.patch("/:id", DeleteVehicleController);
+VehicleRoutes.post("/", CreateVehicles);
+VehicleRoutes.get("/all", GetAllVehicles);
+VehicleRoutes.get("/:id", GetVehicles);
+VehicleRoutes.patch("/:id", UpdateVehicles);
+VehicleRoutes.delete("/:id", DeleteVehicles);
 
 export default VehicleRoutes;

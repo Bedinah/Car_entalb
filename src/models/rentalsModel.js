@@ -11,7 +11,7 @@ const Rental = sequelize.define(
       defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
-    vehicleId: {
+    vehicle_id: {
       type: DataTypes.UUID,
       allowNull: false,
       references: {
@@ -19,7 +19,7 @@ const Rental = sequelize.define(
         key: "id",
       },
     },
-    customerId: {
+    customer_id: {
       type: DataTypes.UUID,
       allowNull: false,
       references: {
@@ -40,22 +40,18 @@ const Rental = sequelize.define(
       allowNull: false,
     },
     status: {
-      type: DataTypes.ENUM("Pending", "Paid", "Cancelled"),
+      type: DataTypes.ENUM("pending", "paid", "cancelled"),
       allowNull: false,
-      defaultValue: "Pending",
-    },
-    isDeleted: {
-      type: DataTypes.BOOLEAN,
-      defaultValue: false,
+      defaultValue: "pending",
     },
   },
-  { timestamps: true },
+  { timestamps: true, paranoid: true },
 );
 
 // Define associations
-Rental.belongsTo(Customer, { foreignKey: "customerId" });
-Rental.belongsTo(Vehicle, { foreignKey: "vehicleId" });
-Customer.hasMany(Rental, { foreignKey: "customerId" });
-Vehicle.hasMany(Rental, { foreignKey: "vehicleId" });
+Rental.belongsTo(Customer, { foreignKey: "customer_id" });
+Rental.belongsTo(Vehicle, { foreignKey: "vehicle_id" });
+Customer.hasMany(Rental, { foreignKey: "customer_id" });
+Vehicle.hasMany(Rental, { foreignKey: "vehicle_id" });
 
 export default Rental;

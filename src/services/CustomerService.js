@@ -2,9 +2,9 @@ import Customer from "../models/customerModel.js";
 import { Op } from "sequelize";
 
 export const CreateCustomerService = async (data) => {
-  const { firstName, lastName, NID, phone, email } = data;
+  const { first_name, last_name, nid, phone, email } = data;
   // Check if email, phone, or NID already exists
-  const fields = ["email", "phone", "NID"];
+  const fields = ["email", "phone", "nid"];
   const existingCustomer = await Customer.findOne({
     where: { [Op.or]: fields.map((f) => ({ [f]: data[f] })) },
   });
@@ -17,16 +17,16 @@ export const CreateCustomerService = async (data) => {
     throw error;
   }
   return await Customer.create({
-    firstName,
-    lastName,
-    NID,
+    first_name,
+    last_name,
+    nid,
     phone,
     email,
   });
 };
 
 export const GetAllCustomerService = async () => {
-  const customers = await Customer.findAll({ where: { isDeleted: false } });
+  const customers = await Customer.findAll();
   return customers;
 };
 
@@ -49,6 +49,16 @@ export const UpdateCustomerService = async (id, data) => {
     error.statusCode = 404;
     throw error;
   }
+  // check duplicate
+  if (data.nid && data.nid !== customer.nid) {
+    const existingNid = Customer.findOne({ where: { nid: data.nid } });
+    if (existingNid) {
+      const error = new Error("Customer with this NID arleady exist");
+      error.statusCode = 409;
+      throw error;
+    }
+  }
+
   await customer.update({
     ...data,
   });
@@ -58,12 +68,10 @@ export const UpdateCustomerService = async (id, data) => {
 // delete customer service
 export const DeleteCustomerService = async (id) => {
   const customer = await Customer.findByPk(id);
-  if (!customer || customer.isDeleted) {
+  if (!customer) {
     const error = new Error("Customer not found");
     error.statusCode = 404;
     throw error;
   }
-  customer.isDeleted = true;
-  await customer.save();
-  return customer;
+  await customer.destroy();
 };

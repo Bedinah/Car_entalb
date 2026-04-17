@@ -7,7 +7,7 @@ import {
   DeleteCustomerService,
 } from "../services/CustomerService.js";
 
-export const CreateCustomer = async (req, res, next) => {
+export const CreateCustomers = async (req, res, next) => {
   try {
     const customer = await CreateCustomerService(req.body);
     res.status(201).json({
@@ -33,7 +33,7 @@ export const GetAllCustomers = async (req, res, next) => {
 };
 
 // get customer by id
-export const GetOneCustomer = async (req, res, next) => {
+export const GetOneCustomers = async (req, res, next) => {
   try {
     const { id } = req.params;
     const customer = await GetCustomerByIdService(id);
@@ -47,7 +47,7 @@ export const GetOneCustomer = async (req, res, next) => {
 };
 
 // update customer
-export const UpdateCustomer = async (req, res, next) => {
+export const UpdateCustomers = async (req, res, next) => {
   try {
     const { id } = req.params;
     const updatedData = await UpdateCustomerService(id, req.body);
@@ -61,7 +61,7 @@ export const UpdateCustomer = async (req, res, next) => {
 };
 
 // delete customer
-export const DeleteCustomer = async (req, res, next) => {
+export const DeleteCustomers = async (req, res, next) => {
   try {
     const { id } = req.params;
     const customer = await DeleteCustomerService(id);

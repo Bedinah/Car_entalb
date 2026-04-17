@@ -18,7 +18,7 @@ export const CreateCategoryService = async (data) => {
 
 // get all categories service
 export const GetAllCategoriesService = async () => {
-  const categories = await Category.findAll({ where: { isDeleted: false } });
+  const categories = await Category.findAll();
   return categories;
 };
 
@@ -62,12 +62,10 @@ export const UpdateCategoryService = async (id, data) => {
 // delete category service
 export const DeleteCategoryService = async (id) => {
   const category = await Category.findByPk(id);
-  if (!category || category.isDeleted) {
+  if (!category) {
     const error = new Error("Vehicle category not found");
     error.statusCode = 404;
     throw error;
   }
-  category.isDeleted = true;
-  await category.save();
-  return category;
+  await category.destroy();
 };

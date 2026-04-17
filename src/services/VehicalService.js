@@ -23,8 +23,7 @@ export const CreateVehicle = async (data) => {
 
 // Get all vehicles
 export const GetAllVehicles = async (filters = {}) => {
-  const whereClause = { isDeleted: false };
-
+  const whereClause = {};
   if (filters.status) {
     whereClause.status = filters.status;
   }
@@ -34,8 +33,8 @@ export const GetAllVehicles = async (filters = {}) => {
   if (filters.model) {
     whereClause.model = { [Op.iLike]: `%${filters.model}%` };
   }
-  if (filters.dailyRate) {
-    whereClause.daily_rate = { [Op.gte]: filters.dailyRateailyRate };
+  if (filters.daily_rate) {
+    whereClause.daily_rate = { [Op.gte]: filters.daily_rate };
   }
   const vehicles = await Vehicle.findAll({
     where: whereClause,
@@ -53,7 +52,7 @@ export const GetAllVehicles = async (filters = {}) => {
 // Get single vehicle by ID
 export const GetVehicleById = async (id) => {
   const vehicle = await Vehicle.findOne({
-    where: { id, isDeleted: false },
+    where: { id },
     include: [{ model: Category, attributes: ["id", "name"] }],
   });
   if (!vehicle) {
@@ -84,12 +83,11 @@ export const UpdateVehicle = async (id, data) => {
 
 export const DeleteVehicle = async (id) => {
   const vehicle = await Vehicle.findByPk(id);
-  if (!vehicle || vehicle.isDeleted) {
+  if (!vehicle) {
     const error = new Error("Vehicle not found!");
     error.statusCode = 404;
     throw error;
   }
-  vehicle.isDeleted = true;
-  await vehicle.save();
+  await vehicle.destroy();
   return { message: "Vehicle deleted successfully" };
 };
